@@ -17,7 +17,8 @@ To publish a week by hand, run Actions → **Social - publish** with post ids `2
 A light, sourced post about a real tech story with a funny angle. The story can be up to a year old, but it needs a development from the last 45 days.
 - **Content:** `content/funny/<ISO week>.json`. A Claude scheduled task ("AI Frontier Quest Friday funny post") writes it every Thursday. `scripts/validate_funny.py` checks dates, lengths and sources.
 - **Instagram:** 5 slides: the hook, what actually happened, the latest twist, our take (the punchline plus a practical lesson), and sources with a call to action.
-- **Threads:** the joke with the slides, then a comment with clickable source links and one with the app link.
+- **Threads:** the joke with the slides and a "Via <publishers>" credit, then a comment with clickable source links and one with the app link.
+- **Sources are always credited:** on the cover ("via <publisher>"), on the last slide (title, publisher, date), in the Instagram caption, and on Threads (credit in the post plus links in a comment). The validator requires 2-3 sources, each with title, publisher, date and URL.
 - **Changing or skipping a week:** edit or delete that week's file before Friday. Saving it rebuilds the queue. Change the day and time under `"funny"` in `config.json`.
 
 ## How it runs

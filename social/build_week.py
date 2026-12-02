@@ -468,7 +468,7 @@ def funny_post(f: dict, cfg: dict, wk: str, monday: dt.date, tz, assets: Path, r
     srcs = [f"{x['publisher']}: {x['title']} ({short(x['date'])})" for x in st["sources"][:3]]
     slides = [
         {"kind": "cover", "kicker": "Friday funny · Tech", "title": jk["hook"], "sub": jk["setup"],
-         "pills": [{"text": f"Real story · {short(st['date'])}", "tone": "amber"}]},
+         "pills": [{"text": f"Real story · via {st['sources'][0]['publisher']} · {short(st['date'])}", "tone": "amber"}]},
         {"kind": "text", "kicker": "What actually happened", "text": st["summary"]},
         {"kind": "text", "kicker": f"The latest twist · {short(st['recentDate'])}", "tone": "amber", "text": st["recentContext"]},
         {"kind": "punch", "kicker": "Our take", "text": jk["punchline"]},
@@ -486,7 +486,10 @@ def funny_post(f: dict, cfg: dict, wk: str, monday: dt.date, tz, assets: Path, r
     tags = " ".join((jk.get("hashtags") or ["#TechHumor", "#AI"])[:4] + [cfg["brand_hashtag"]])
     cap = caption(jk["caption"], f"Sources: {pubs}.", "🎮 Serious AI, five minutes a week: AI Frontier Quest. Link in bio.", tags)
     src_lines = "\n".join(f"• {x['publisher']}: {x['url']}" for x in st["sources"][:3])
-    th = {"text": fit(jk["threads"]), "topic": cfg.get("funny_topic", "Tech"), "urls": urls,
+    credit = f"\n\nVia {pubs} (links below 👇)"
+    if len((jk["threads"] + credit).encode("utf-8")) > 495:
+        credit = f"\n\nVia {st['sources'][0]['publisher']} (links below 👇)"
+    th = {"text": fit(jk["threads"] + credit), "topic": cfg.get("funny_topic", "Tech"), "urls": urls,
           "replies": [fit(f"The real story, with sources:\n{src_lines}"),
                       fit(f"Want the serious version? Five-minute AI lessons with quizzes: {cfg['app_url']}")]}
     w = cfg.get("funny", {"day": "fri", "time": "14:40"})

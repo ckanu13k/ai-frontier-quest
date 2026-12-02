@@ -67,8 +67,8 @@ limits = {"hook": 90, "setup": 170, "punchline": 230, "caption": 1600}
 for k, n in limits.items():
     if len(jk.get(k, "")) > n:
         err(f"joke.{k} is {len(jk.get(k, ''))} characters; keep it under {n}")
-if len(jk.get("threads", "").encode("utf-8")) > 450:
-    err("joke.threads must be at most 450 bytes (Threads counts UTF-8 bytes; emoji cost up to 4)")
+if len(jk.get("threads", "").encode("utf-8")) > 400:
+    err("joke.threads must be at most 400 bytes (the builder adds a 'Via <publishers>' source credit) (Threads counts UTF-8 bytes; emoji cost up to 4)")
 for k in ("summary", "recentContext"):
     if len(st.get(k, "")) > 420:
         err(f"story.{k} is too long for a slide; keep it under 420 characters")
