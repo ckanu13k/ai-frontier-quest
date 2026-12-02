@@ -65,6 +65,8 @@ body {{ background: #000; }}
 .kicker {{ font-family: Mono; font-weight: 700; font-size: 25px; letter-spacing: .14em; text-transform: uppercase; color: #2DD4BF; margin-bottom: 30px; }}
 .kicker.amber {{ color: #FBBF24; }}
 .kicker.green {{ color: #4ADE80; }}
+.punch {{ border: 3px solid #F59E0B; background: rgba(245,158,11,.10); border-radius: 28px; padding: 48px 46px;
+  font-family: Sora; font-weight: 800; font-size: 62px; line-height: 1.18; letter-spacing: -.025em; color: #FFF7E6; }}
 .practice {{ border-left: 8px solid #22C55E; background: rgba(22,163,74,.10); border-radius: 0 24px 24px 0; padding: 40px 44px;
   font-family: Sora; font-weight: 700; font-size: 50px; line-height: 1.28; letter-spacing: -.02em; color: #F0FDF4; }}
 h1 {{ font-family: Sora; font-weight: 800; letter-spacing: -.035em; line-height: 1.03; font-size: 104px; }}
@@ -157,6 +159,9 @@ def _body(s: dict) -> str:
         return (f'<div class="kicker {e(s.get("tone", ""))}">{e(s.get("kicker"))}</div>'
                 + (f'<h2 class="fit">{e(s["heading"])}</h2>' if s.get("heading") else "")
                 + f'<div class="p fit">{e(s["text"])}</div>')
+    if k == "punch":
+        return (f'<div class="kicker amber">{e(s.get("kicker", "Our take"))}</div>'
+                f'<div class="punch fit">{e(s["text"])}</div>')
     if k == "practice":
         return (f'<div class="kicker green">{e(s.get("kicker", "In practice"))}</div>'
                 f'<div class="practice fit">{e(s["text"])}</div>')
@@ -205,7 +210,7 @@ def _body(s: dict) -> str:
 
 WATERMARK = ('<svg class="wm{cls}" viewBox="0 0 64 64"><path d="M32 11 L37.5 26.5 L53 32 L37.5 37.5 L32 53 L26.5 37.5 L11 32 L26.5 26.5 Z" '
              'fill="rgba(45,212,191,.06)" stroke="rgba(45,212,191,.3)" stroke-width=".35"/></svg>')
-BIG_MARK_KINDS = {"cover", "brief_item", "stat", "term", "cta", "idea", "practice"}
+BIG_MARK_KINDS = {"cover", "brief_item", "stat", "term", "cta", "idea", "practice", "punch"}
 
 
 def slide_html(s: dict, i: int, n: int, handle: str, app_name: str) -> str:

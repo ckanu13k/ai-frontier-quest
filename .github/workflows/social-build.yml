@@ -5,9 +5,9 @@ name: Social - build week
 on:
   push:
     branches: [main]
-    paths: ["site/topics.json", "social/**"]
+    paths: ["site/topics.json", "social/**", "content/funny/**"]
   pull_request:            # full test build, nothing pushed or posted
-    paths: ["site/topics.json", "social/**", ".github/workflows/social-*.yml"]
+    paths: ["site/topics.json", "social/**", "content/funny/**", ".github/workflows/social-*.yml"]
   schedule:
     - cron: "23 14 * * 1"   # Mondays ~8-9 AM Central, fallback if the push trigger was missed
   workflow_dispatch:
@@ -50,6 +50,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: social/scripts/assets.sh pull ../assets
+
+      - name: Validate funny posts
+        run: for f in content/funny/*.json; do [ -e "$f" ] || continue; python scripts/validate_funny.py "$f"; done
 
       - name: Build this week's posts
         id: build

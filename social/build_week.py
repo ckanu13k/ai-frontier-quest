@@ -460,6 +460,45 @@ def weekly_post(days: list[dict], cfg: dict, wk: str, monday: dt.date, tz, asset
             "caption": cap, "threads": th, "files": files, "urls": urls}
 
 
+# ---------- Friday funny post ----------
+
+def funny_post(f: dict, cfg: dict, wk: str, monday: dt.date, tz, assets: Path, renderer) -> dict:
+    """A light, sourced post about a real tech story (content/funny/<week>.json, written by the Thursday task)."""
+    st, jk = f["story"], f["joke"]
+    srcs = [f"{x['publisher']}: {x['title']} ({short(x['date'])})" for x in st["sources"][:3]]
+    slides = [
+        {"kind": "cover", "kicker": "Friday funny · Tech", "title": jk["hook"], "sub": jk["setup"],
+         "pills": [{"text": f"Real story · {short(st['date'])}", "tone": "amber"}]},
+        {"kind": "text", "kicker": "What actually happened", "text": st["summary"]},
+        {"kind": "text", "kicker": f"The latest twist · {short(st['recentDate'])}", "tone": "amber", "text": st["recentContext"]},
+        {"kind": "punch", "kicker": "Our take", "text": jk["punchline"]},
+        {"kind": "cta", "kicker": "Laugh, then learn", "heading": "Serious AI, five minutes a week",
+         "bullets": ["Short lessons from lab blogs and papers", "Quizzes, recall cards and a weekly Boss Battle"],
+         "sources": srcs},
+    ]
+    pid = f"{wk}-funny"
+    out_dir = assets / wk / pid
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    files = renderer.render(slides, out_dir, cfg["handle"], cfg["app_name"]) if renderer else []
+    urls = [f"{cfg['assets_base_url']}{wk}/{pid}/{x}" for x in files]
+    pubs = ", ".join(dict.fromkeys(x["publisher"] for x in st["sources"]))
+    tags = " ".join((jk.get("hashtags") or ["#TechHumor", "#AI"])[:4] + [cfg["brand_hashtag"]])
+    cap = caption(jk["caption"], f"Sources: {pubs}.", "🎮 Serious AI, five minutes a week: AI Frontier Quest. Link in bio.", tags)
+    src_lines = "\n".join(f"• {x['publisher']}: {x['url']}" for x in st["sources"][:3])
+    th = {"text": fit(jk["threads"]), "topic": cfg.get("funny_topic", "Tech"), "urls": urls,
+          "replies": [fit(f"The real story, with sources:\n{src_lines}"),
+                      fit(f"Want the serious version? Five-minute AI lessons with quizzes: {cfg['app_url']}")]}
+    w = cfg.get("funny", {"day": "fri", "time": "14:40"})
+    hh, mm = map(int, w["time"].split(":"))
+    when = dt.datetime.combine(monday + dt.timedelta(days=DAYS.index(w["day"])), dt.time(hh, mm), tz)
+    when += dt.timedelta(minutes=jitter(pid, cfg["jitter_minutes"]))
+    return {"id": pid, "week": wk, "format": "funny", "topics": [],
+            "scheduled_at": when.astimezone(dt.timezone.utc).isoformat(),
+            "scheduled_local": when.strftime("%a %b %d, %I:%M %p %Z"),
+            "caption": cap, "threads": th, "files": files, "urls": urls}
+
+
 # ---------- preview page ----------
 
 def preview_html(queues: list[dict], state: dict) -> str:
@@ -525,7 +564,9 @@ def main() -> int:
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write(f"changed={'true' if changed else 'false'}\n")
 
-    if old and old.get("edition") == edition and not a.force:
+    funny_path = ROOT / "content" / "funny" / f"{wk}.json"
+    funny_hash = hashlib.sha256(funny_path.read_bytes()).hexdigest()[:12] if funny_path.exists() else ""
+    if old and old.get("edition") == edition and old.get("funny_hash", "") == funny_hash and not a.force:
         print(f"{wk}: queue already built from edition {edition}; nothing to do.")
         gh_out(False)
         return 0
@@ -589,6 +630,10 @@ def main() -> int:
             posts = [weekly_post(posts, cfg, wk, monday, tz, assets, renderer, picks)]
             print(f"  {posts[0]['id']}: weekly digest, {len(posts[0]['files'])} Instagram slides, "
                   f"Threads: 1 post + {len(posts[0]['threads']['replies'])} comments, at {posts[0]['scheduled_local']}")
+        if funny_path.exists():
+            fp = funny_post(load_json(funny_path), cfg, wk, monday, tz, assets, renderer)
+            posts.append(fp)
+            print(f"  {fp['id']}: funny post, {len(fp['files'])} slides, at {fp['scheduled_local']}")
     finally:
         if renderer:
             renderer.__exit__(None, None, None)
@@ -597,7 +642,7 @@ def main() -> int:
 
     for t in picks:
         state["featured"][t["id"]] = {"week": wk, "version": t.get("version", 1)}
-    save_json(qpath, {"week": wk, "edition": edition, "built": now.isoformat(timespec="minutes"),
+    save_json(qpath, {"week": wk, "edition": edition, "built": now.isoformat(timespec="minutes"), "funny_hash": funny_hash,
                       "deep_dive_ids": [t["id"] for t in picks], "posts": posts})
 
     # keep only the newest few weeks of images and queues

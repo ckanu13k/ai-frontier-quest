@@ -2,6 +2,8 @@
   "paused": false,
   "mode": "weekly",
   "weekly": {"day": "wed", "time": "12:10"},
+  "funny": {"day": "fri", "time": "14:40"},
+  "funny_topic": "Tech",
   "handle": "@aifrontierquest",
   "ig_user_id": "17841459473104306",
   "app_name": "AI Frontier Quest",
