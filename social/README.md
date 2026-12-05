@@ -1,12 +1,24 @@
 # Instagram + Threads autopilot
 
-Turns each weekly AI Frontier Quest refresh into 7 branded carousels and posts one a day at a different time, to Instagram and to Threads. After the one-time setup below, there is nothing to do day to day.
+Turns each weekly AI Frontier Quest refresh into carousels and posts them to Instagram and Threads. After the one-time setup below, there is nothing to do day to day.
+
+## Post rules: no branding, monetization-safe
+
+Posts carry **no branding**: no logo, app name, @handle, watermark, brand hashtag, "link in bio" or app promotion, on slides, captions or Threads replies. The account's own profile (name, picture, bio link) is the only place the app appears.
+
+Posts also follow Meta's Content Monetization Policies, which cover Instagram and Threads:
+- **No engagement bait.** Nothing asks people to comment, reply with answers, tag, like, share, save or follow. Plain questions are left out too, to stay clear of the line.
+- **No embedded ads.** The last slide is a sources slide, not a promotion.
+- **Original and credited.** Everything is written in our own words from `site/topics.json`, and primary sources are named on the last slide and linked in a Threads reply.
+- **Accurate.** Figures that only come from press coverage keep their REPORTED tag.
+
+`build_week.py` enforces this: if any slide, caption or Threads text matches a branding or engagement-bait pattern, the build fails and nothing is queued. `scripts/validate_funny.py` applies the same check to the Friday funny file.
 
 ## Current mode: one post a week (Wednesdays, 12:10 PM Central)
 
 `"mode": "weekly"` in `config.json` folds the week into a single post:
-- **Instagram:** one 10-slide carousel. Meta's API caps carousels at 10. It has an opener, each deep dive's cover and "In practice" slide, the week's numbers, a quiz question (answer in the caption) and a call to action. The caption lists the deep dives with their real-world uses.
-- **Threads:** Monday's brief is the top post. Tuesday through Sunday follow as comments, in order, each with that day's full carousel. A last comment links to the app.
+- **Instagram:** one 10-slide carousel. Meta's API caps carousels at 10. It has an opener, each deep dive's cover and "In practice" slide, the week's numbers, a quiz question (answer in the caption) and a sources slide. The caption lists the deep dives with their real-world uses.
+- **Threads:** Monday's brief is the top post. Tuesday through Sunday follow as comments, in order, each with that day's full carousel. A last comment links the primary sources.
 
 The day-by-day pieces below are still built; weekly mode composes them. Set `"mode": "daily"` to go back to one post per day. Change the day and time under `"weekly"`.
 
@@ -16,8 +28,8 @@ To publish a week by hand, run Actions → **Social - publish** with post ids `2
 
 A light, sourced post about a real tech story with a funny angle. The story can be up to a year old, but it needs a development from the last 45 days.
 - **Content:** `content/funny/<ISO week>.json`. A Claude scheduled task ("AI Frontier Quest Friday funny post") writes it every Thursday. `scripts/validate_funny.py` checks dates, lengths and sources.
-- **Instagram:** 5 slides: the hook, what actually happened, the latest twist, our take (the punchline plus a practical lesson), and sources with a call to action.
-- **Threads:** the joke with the slides and a "Via <publishers>" credit, then a comment with clickable source links and one with the app link.
+- **Instagram:** 5 slides: the hook, what actually happened, the latest twist, our take (the punchline plus a practical lesson), and sources.
+- **Threads:** the joke with the slides and a "Via <publishers>" credit, then a comment with clickable source links.
 - **Sources are always credited:** on the cover ("via <publisher>"), on the last slide (title, publisher, date), in the Instagram caption, and on Threads (credit in the post plus links in a comment). The validator requires 2-3 sources, each with title, publisher, date and URL.
 - **Changing or skipping a week:** edit or delete that week's file before Friday. Saving it rebuilds the queue. Change the day and time under `"funny"` in `config.json`.
 
@@ -35,12 +47,12 @@ Everything posted comes from `site/topics.json`: titles, briefings, key ideas, t
 
 | Day | Time | Format | Why it works |
 |---|---|---|---|
-| Mon | 7:45 AM | **Weekly brief**: everything new this week, one slide each | Sets up the week; good for follows |
-| Tue | 12:15 PM | **Deep dive #1**: what happened, 4 key ideas, numbers, why it matters, **in practice** (a real-world use), sources | Save-worthy; strongest ad candidate |
-| Wed | 6:40 PM | **Quiz**: 3 questions, answers on the next slide | Comments ("1B 2D 3A") drive reach |
+| Mon | 7:45 AM | **Weekly brief**: everything new this week, one slide each | Sets up the week |
+| Tue | 12:15 PM | **Deep dive #1**: what happened, 4 key ideas, numbers, why it matters, **in practice** (a real-world use), sources | Strongest ad candidate |
+| Wed | 6:40 PM | **Quiz**: 3 questions, answers on the next slide | Readers test themselves; each answer is explained |
 | Thu | 8:10 AM | **Deep dive #2** | |
-| Fri | 12:05 PM | **By the numbers**: the week's best verified figures | Shareable |
-| Sat | 10:30 AM | **Glossary**: 6 terms in plain English | Saves |
+| Fri | 12:05 PM | **By the numbers**: the week's best verified figures | Quick to read |
+| Sat | 10:30 AM | **Glossary**: 6 terms in plain English | Plain-English reference |
 | Sun | 7:20 PM | **Deep dive #3** (or "From the vault" if the week was light) | |
 
 These times are common starting points, not tested for this account. After 3 to 4 weeks, check Instagram Insights ("Most active times") and change the times in `config.json`.
@@ -50,17 +62,17 @@ Topic rules: deep dives go to the newest topics first. A topic isn't deep-dived 
 ### How posts look on Threads
 Same slides, as a carousel, plus Threads-native text. Threads caps posts at 500 characters (counted as UTF-8 bytes, so an emoji costs up to 4), and links there are clickable, unlike Instagram captions:
 - **Main post:** short hook (title, tagline, why it matters), with one topic tag per post (`threads_topics` in `config.json`)
-- **Replies chained under it:** "💡 In practice: …", then a direct link to the app plus sources
-- Quiz, numbers and glossary posts get the list itself and a link reply
+- **Replies chained under it:** "💡 In practice: …", then the primary-source links
+- Quiz, numbers and glossary posts get the list itself and a source-link reply
 
 Instagram and Threads keep separate records. A slot that passed before a platform was connected is skipped without an error.
 
 ## One-time setup (about 30 minutes)
 
 ### 1. Instagram account
-1. Create the dedicated account (the slides say `@aifrontierquest`; change `handle` in `config.json` if you pick another).
+1. Create the dedicated account (`handle` in `config.json` is used only for setup checks; it is not drawn on slides).
 2. Switch it to a **Professional** account (Business or Creator) and keep it **public**. Settings → Account type and tools.
-3. Profile: put the app link (`https://frontierquest.vercel.app`, set as `app_url` in `config.json`) in the Instagram and Threads bios, because every caption says "link in bio."
+3. Profile: put the app link (`https://frontierquest.vercel.app`) in the Instagram and Threads bios. Posts themselves never mention the app.
 
 ### 2. Meta app (done Nov 17, 2026)
 Already set up: app **AI Frontier Quest Social** (App ID 1128932373224847), business portfolio **AI Frontier Quest**, use case *Manage messaging & content on Instagram* with **API setup with Unified login**. Meta no longer offers the older "Instagram login" setup to new apps. `@aifrontierquest` (Instagram ID 17841459473104306) is an accepted Instagram Tester.
@@ -97,11 +109,11 @@ From then on it runs by itself. Slots that had already passed when the queue was
 - **Pause:** Settings → Secrets and variables → Actions → Variables → `SOCIAL_PAUSED` = `true` (or set `"paused": true` in `config.json`).
 - **Boost as an ad:** in the Instagram app, open a post → *Boost post*. Deep dives and the weekly brief work best. All slides are 4:5, the feed ad format.
 - **Change times, hashtags or handle:** edit `config.json`. Pushing a change under `social/` rebuilds the current week.
-- **Look and feel:** `render.py` (colors, fonts and layout match the app's dark theme).
+- **Look and feel:** `render.py` (plain dark theme; no logo, name, handle or watermark).
 
 ## Files
 
-- `config.json`: schedule, handle, hashtags, timezone, pause switch
+- `config.json`: schedule, hashtags, timezone, pause switch
 - `build_week.py`: picks topics, writes captions, renders slides, writes the queue and preview page
 - `render.py`: slide templates (HTML/CSS rendered by headless Chromium to JPEG)
 - `publish.py`: posts due items to Instagram (auto-detects the token type: `EAA…` via graph.facebook.com, `IG…` via graph.instagram.com) and to Threads (graph.threads.net: carousel plus a chained reply thread), with a double-post guard on each
