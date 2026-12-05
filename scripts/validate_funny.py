@@ -76,6 +76,24 @@ tags = jk.get("hashtags", [])
 if not isinstance(tags, list) or len(tags) > 4 or any(not str(t).startswith("#") for t in tags):
     err("joke.hashtags: up to 4 strings starting with #")
 
+# Posts carry no branding, and engagement bait makes content ineligible under Meta's
+# Content Monetization Policies (Instagram and Threads). Same patterns as social/build_week.py.
+BRANDING = re.compile(r"AI\s*Frontier\s*Quest|ai-?frontier-?quest|frontierquest|link in (the )?bio|Boss Battle|#AIFrontierQuest", re.I)
+BAIT = re.compile(
+    r"\b(comment|reply|drop|post)\b[^.!?\n]{0,25}\b(answers?|below|your (guess|pick|score|answer))\b"
+    r"|\btag (a|the|your|someone|a friend)\b"
+    r"|\b(like|share|save|repost|follow)\b (this|it|us|if|for more|so)\b"
+    r"|\bsmash\b|\bdouble[- ]tap\b|\bvote (with|by)\b|\bin the comments\b", re.I)
+for k in ("hook", "setup", "punchline", "caption", "threads"):
+    for rx, why in ((BRANDING, "branding (posts carry no app name, handle or 'link in bio')"),
+                    (BAIT, "engagement bait (no asking for comments, tags, likes, shares, saves or follows)")):
+        m = rx.search(jk.get(k, ""))
+        if m:
+            err(f"joke.{k} contains {why}: '{m.group(0)}'")
+for t in tags:
+    if BRANDING.search(str(t)):
+        err(f"joke.hashtags: no brand hashtag ({t})")
+
 if errors:
     print(f"FAIL: {len(errors)} problem(s) in {path}")
     for e in errors:
