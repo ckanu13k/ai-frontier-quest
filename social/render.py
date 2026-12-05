@@ -1,7 +1,8 @@
 """Render carousel slides (1080x1350 JPEG) from slide specs with headless Chromium.
 
 Each post is a list of slide dicts: {"kind": ..., ...fields}. Every slide shares the
-same brand frame (logo bar, category chip, handle, page counter). Long text is
+same plain frame (category chip, swipe hint, page counter). Slides carry no branding:
+no logo, app name, handle, watermark or promotional button. Long text is
 shrunk to fit by a small script before the screenshot, so a long briefing never
 overflows the frame.
 """
@@ -15,7 +16,6 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 FONTS = HERE / "fonts"
-MARK_SVG = (HERE / "mark.svg").read_text(encoding="utf-8")
 W, H = 1080, 1350
 
 CATEGORY_COLORS = {
@@ -51,11 +51,7 @@ body {{ background: #000; }}
   mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.15));
 }}
 .top, .foot, .body {{ position: relative; z-index: 1; }}
-.wm {{ position: absolute; right: -230px; bottom: 40px; width: 700px; height: 700px; z-index: 0; opacity: .8; }}
-.wm.small {{ width: 460px; height: 460px; right: -170px; bottom: 60px; opacity: .45; }}
 .top {{ display: flex; align-items: center; gap: 16px; height: 56px; }}
-.top svg {{ width: 52px; height: 52px; border-radius: 14px; }}
-.brand {{ font-family: Sora; font-weight: 800; font-size: 27px; letter-spacing: -.02em; }}
 .spacer {{ flex: 1; }}
 .chip {{ font-family: Mono; font-size: 21px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   padding: 10px 18px; border-radius: 999px; border: 2px solid var(--c); color: var(--c); background: rgba(15,23,42,.6); }}
@@ -202,30 +198,25 @@ def _body(s: dict) -> str:
         src = ""
         if s.get("sources"):
             src = '<div class="src fit"><b>Sources</b><br>' + "<br>".join(e(x) for x in s["sources"]) + "</div>"
-        return (f'<div class="kicker">{e(s.get("kicker", "Keep going"))}</div>'
-                f'<h2 class="fit">{e(s["heading"])}</h2><div class="list fit">{items}</div>'
-                f'<div class="cta">{e(s.get("button", "Play free — link in bio"))}</div>{src}')
+        # No promotional button: an in-image ad makes a post ineligible under Meta's
+        # Content Monetization Policies, and posts carry no branding.
+        return (f'<div class="kicker">{e(s.get("kicker", "Sources"))}</div>'
+                f'<h2 class="fit">{e(s["heading"])}</h2><div class="list fit">{items}</div>{src}')
     raise ValueError(f"unknown slide kind {k}")
 
 
-WATERMARK = ('<svg class="wm{cls}" viewBox="0 0 64 64"><path d="M32 11 L37.5 26.5 L53 32 L37.5 37.5 L32 53 L26.5 37.5 L11 32 L26.5 26.5 Z" '
-             'fill="rgba(45,212,191,.06)" stroke="rgba(45,212,191,.3)" stroke-width=".35"/></svg>')
-BIG_MARK_KINDS = {"cover", "brief_item", "stat", "term", "cta", "idea", "practice", "punch"}
-
-
-def slide_html(s: dict, i: int, n: int, handle: str, app_name: str) -> str:
+def slide_html(s: dict, i: int, n: int) -> str:
     last = i == n
-    wm = WATERMARK.format(cls="" if s["kind"] in BIG_MARK_KINDS else " small")
     swipe = "" if last else '<span class="swipe">SWIPE →</span>'
-    return (f'<section class="slide" id="s{i}">{wm}<div class="top">{MARK_SVG}<span class="brand">{e(app_name)}</span>'
-            f'<span class="spacer"></span>{_chip(s.get("category"), s.get("classic", False))}</div>'
+    return (f'<section class="slide" id="s{i}"><div class="top">{_chip(s.get("category"), s.get("classic", False))}</div>'
             f'<div class="body">{_body(s)}</div>'
-            f'<div class="foot"><span>{e(handle)}</span><span class="spacer"></span>{swipe}<span>{i}/{n}</span></div></section>')
+            f'<div class="foot"><span class="spacer"></span>{swipe}<span>{i}/{n}</span></div></section>')
 
 
-def page_html(slides: list[dict], handle: str, app_name: str) -> str:
+def page_html(slides: list[dict], handle: str = "", app_name: str = "") -> str:
+    """handle and app_name are accepted for compatibility and deliberately not drawn."""
     n = len(slides)
-    secs = "".join(slide_html(s, i + 1, n, handle, app_name) for i, s in enumerate(slides))
+    secs = "".join(slide_html(s, i + 1, n) for i, s in enumerate(slides))
     return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{secs}</body></html>"
 
 
