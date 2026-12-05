@@ -114,8 +114,63 @@ def hashtags(cfg: dict, topics: list[dict]) -> str:
         tag = cfg["category_hashtags"].get(t["category"])
         if tag and tag not in tags:
             tags.append(tag)
-    tags = tags[:4] + [cfg["brand_hashtag"]]  # Instagram now caps posts at 5 hashtags
-    return " ".join(tags)
+    return " ".join(tags[:5])  # Instagram caps posts at 5 hashtags; no brand hashtag (posts carry no branding)
+
+
+def source_lines(topics: list[dict], per_topic: int = 1, label: bool = False) -> list[str]:
+    out = []
+    for t in topics:
+        for x in t["sources"][:per_topic]:
+            out.append((f"{short_title(t)}: " if label else "") + f"{x['publisher']}, {x['title']} ({short(x['date'])})")
+    return out
+
+
+def link_reply(topics: list[dict], intro: str = "Sources:") -> str:
+    """A Threads reply with clickable primary-source links (attribution, not promotion)."""
+    if len(topics) == 1:
+        lines = [f"• {x['publisher']}: {x['url']}" for x in topics[0]["sources"][:3]]
+    else:
+        lines = [f"• {short_title(t)}: {t['sources'][0]['url']}" for t in topics if t.get("sources")]
+    text = intro
+    for ln in lines:  # whole links only: a cut-off URL is worse than a missing one
+        if nbytes(text + "\n" + ln) > THREADS_LIMIT:
+            break
+        text += "\n" + ln
+    return text if text != intro else ""
+
+
+# ---------- policy gate: no branding, no engagement bait ----------
+# Posts must carry no branding (owner's rule) and stay eligible under Meta's Content
+# Monetization Policies, which exclude engagement bait (asking for comments, tags,
+# shares, likes, saves or follows) and content with embedded ads/promotions.
+BRANDING = re.compile(r"AI\s*Frontier\s*Quest|ai-?frontier-?quest|frontierquest|link in (the )?bio|Boss Battle|#AIFrontierQuest", re.I)
+BAIT = re.compile(
+    r"\b(comment|reply|drop|post)\b[^.!?\n]{0,25}\b(answers?|below|your (guess|pick|score|answer))\b"
+    r"|\btag (a|the|your|someone|a friend)\b"
+    r"|\b(like|share|save|repost|follow)\b (this|it|us|if|for more|so)\b"
+    r"|\bsmash\b|\bdouble[- ]tap\b|\bvote (with|by)\b|\bin the comments\b", re.I)
+
+
+def texts_of(p: dict) -> list[str]:
+    out = [p.get("caption", "")]
+    th = p.get("threads") or {}
+    out.append(th.get("text", ""))
+    for r in th.get("replies", []):
+        out.append(r["text"] if isinstance(r, dict) else r)
+    for sl in p.get("_slides") or []:
+        out += [str(v) for k, v in sl.items() if isinstance(v, str)]
+        out += [str(x) for k, v in sl.items() if isinstance(v, list) for x in v if isinstance(x, str)]
+    return out
+
+
+def policy_problems(p: dict) -> list[str]:
+    probs = []
+    for t in texts_of(p):
+        for rx, why in ((BRANDING, "branding"), (BAIT, "engagement bait")):
+            m = rx.search(t or "")
+            if m:
+                probs.append(f"{p['id']}: {why}: '{m.group(0)}' in: {t[:90]!r}")
+    return probs
 
 
 THREADS_LIMIT = 500  # Threads counts UTF-8 bytes, so emoji cost more than one character
@@ -209,9 +264,7 @@ def deep_dive(t: dict, cfg: dict, today: dt.date, fd: dict, vault: bool) -> tupl
         slides.append({**base, "kind": "practice", "kicker": "In practice", "text": t["inPractice"]})
     terms = ", ".join(c["term"] for c in t["cards"][:3])
     srcs = [f"{s['publisher']}: {s['title']} ({short(s['date'])})" for s in t["sources"][:3]]
-    slides.append({**base, "kind": "cta", "heading": "Master it in 5 minutes",
-                   "bullets": [f"5-question quiz on {short_title(t)}", f"Recall cards: {terms}", "A timed term match to lock it in"],
-                   "sources": srcs})
+    slides.append({**base, "kind": "cta", "kicker": "Sources", "heading": "Read the originals", "bullets": srcs})
     reported = any(not n.get("verified", True) for n in nums[:4])
     pubs = ", ".join(dict.fromkeys(s["publisher"] for s in t["sources"]))
     cap = caption(
@@ -220,14 +273,13 @@ def deep_dive(t: dict, cfg: dict, today: dt.date, fd: dict, vault: bool) -> tupl
         f"💡 In practice: {t['inPractice']}" if t.get("inPractice") else "",
         f"Inside: what happened, {len(t['keyIdeas'][:4])} key ideas{', the numbers' if nums else ''}, why it matters"
         f"{' and how it is used' if t.get('inPractice') else ''}. Swipe →",
-        "📌 Save this for later.\n🎮 Take the 5-question quiz on it in AI Frontier Quest. Link in bio.",
+        f"Terms to know: {terms}.",
         f"Sources: {pubs}." + ("\nFigures tagged REPORTED come from press coverage and are not independently verified." if reported else ""),
         hashtags(cfg, [t]),
     )
     th = threads_post(cfg, [t], f"{t['title']}\n\n{t['tagline']} {first_sentence(t['whyItMatters'])}\n\nSwipe for the key ideas and numbers 👇", [
         f"💡 In practice: {t['inPractice']}" if t.get("inPractice") else "",
-        f"Learn it in 5 minutes, then take the quiz: {cfg['app_url']}\n\nSources: {pubs}."
-        + (" Figures tagged REPORTED come from press coverage." if reported else ""),
+        link_reply([t]) + ("\n\nFigures tagged REPORTED come from press coverage." if reported else ""),
     ])
     return slides, cap, th
 
@@ -244,21 +296,19 @@ def weekly_brief(topics: list[dict], cfg: dict, today: dt.date, fd: dict, monday
         slides.append({"kind": "brief_item", "category": t["category"], "classic": t.get("classic", False),
                        "n": f"{i:02d} / {n:02d}", "title": t["title"], "tagline": t["tagline"],
                        "pills": [freshness(t, today, fd)]})
-    slides.append({"kind": "cta", "heading": "Learn them all this week", "bullets": [
-        "5-minute briefings built from lab blogs and papers", "Quizzes, recall cards and a timed term match",
-        "A Boss Battle every week and new topics every Monday"]})
+    slides.append({"kind": "cta", "kicker": "Sources", "heading": "Where each story comes from",
+                   "bullets": source_lines(topics, label=True)})
     lines = "\n".join(f"{i}. {short_title(t)}: {t['tagline']}" for i, t in enumerate(topics, 1))
     cap = caption(
         f"{n} new developments on the AI frontier 👇" if fresh else f"{n} AI developments worth catching up on 👇",
         lines,
-        "Which one matters most for your work? Tell us in the comments.",
-        "Learn each in 5 minutes, then test yourself in the weekly Boss Battle. AI Frontier Quest, link in bio.",
+        "Sources: " + "; ".join(dict.fromkeys(t["sources"][0]["publisher"] for t in topics)) + ".",
         hashtags(cfg, topics),
     )
     intro = f"{n} new developments on the AI frontier this week 🧵" if fresh else f"{n} AI developments worth catching up on 🧵"
     th = threads_post(cfg, topics, fit_lines(intro, [f"{i}. {short_title(t)}: {t['tagline']}" for i, t in enumerate(topics, 1)],
-                                             "Which one matters most for your work?"),
-                      [f"Learn each in 5 minutes, then try this week's Boss Battle: {cfg['app_url']}"])
+                                             "Sources linked below."),
+                      [link_reply(topics)])
     th["topic"] = cfg.get("threads_topics", {}).get("default")
     return slides, cap, th
 
@@ -274,23 +324,22 @@ def quiz(topics: list[dict], cfg: dict, monday: dt.date) -> tuple[list, str] | N
         return None
     n = len(qs)
     slides = [{"kind": "cover", "kicker": "Weekly challenge", "title": f"{n} questions. No Googling.",
-               "sub": "Comment your answers first, then swipe for the solutions.", "pills": [{"text": "Based on this week's research", "tone": "amber"}]}]
+               "sub": "Pick your answers, then swipe for the solutions.", "pills": [{"text": "Based on this week's research", "tone": "amber"}]}]
     for i, (t, q) in enumerate(qs, 1):
         base = {"category": t["category"], "classic": t.get("classic", False), "question": q["q"], "options": q["options"]}
         slides.append({**base, "kind": "quiz_q", "kicker": f"Question {i} of {n}"})
         slides.append({**base, "kind": "quiz_a", "kicker": f"Answer {i}: {'ABCD'[q['answer']]}", "answer": q["answer"], "explain": q["explain"]})
-    slides.append({"kind": "cta", "heading": f"Got {n}/{n}? Try the Boss Battle", "bullets": [
-        "Harder questions on every topic this week", "A 60-second Blitz and a Daily Challenge", "XP, streaks and badges as you learn"]})
+    slides.append({"kind": "cta", "kicker": "Sources", "heading": "Where the questions come from",
+                   "bullets": source_lines([t for t, _ in qs], label=True)})
     about = "; ".join(f"Q{i}: {short_title(t)}" for i, (t, _) in enumerate(qs, 1))
     cap = caption(
         f"Quiz time: {n} questions on this week's AI research 🧠",
-        "Drop your answers in the comments (like 1B 2D 3A) before you swipe to the solutions.",
+        "Pick your answers, then swipe to check them. Each solution explains why.",
         about + ".",
-        "Want more? The full Boss Battle is in AI Frontier Quest. Link in bio.",
         hashtags(cfg, [t for t, _ in qs]),
     )
-    th = threads_post(cfg, [], f"Quiz time: {n} questions on this week's AI research 🧠\n\nReply with your answers (like 1B 2D 3A), then swipe for the solutions.\n\n{about}.",
-                      [f"Got {n}/{n}? The full Boss Battle is waiting: {cfg['app_url']}"])
+    th = threads_post(cfg, [], f"Quiz time: {n} questions on this week's AI research 🧠\n\nPick your answers, then swipe for the solutions.\n\n{about}.",
+                      [link_reply([t for t, _ in qs])])
     return slides, cap, th
 
 
@@ -310,22 +359,22 @@ def by_the_numbers(topics: list[dict], cfg: dict) -> tuple[list, str] | None:
     for t, n in picked:
         slides.append({"kind": "stat", "category": t["category"], "classic": t.get("classic", False), "kicker": short_title(t),
                        "value": n["value"], "label": n["label"], "verified": n.get("verified", True), "from": t["tagline"]})
-    slides.append({"kind": "cta", "heading": "Know what's behind each number", "bullets": [
-        "Short briefings with every source linked", "Quizzes that check you really got it", "New topics every Monday"]})
+    num_topics = list({id(t): t for t, _ in picked}.values())
+    slides.append({"kind": "cta", "kicker": "Sources", "heading": "Where each number comes from",
+                   "bullets": source_lines(num_topics, label=True)})
     if any(not n.get("verified", True) for _, n in picked):
         slides[0]["sub"] = "Figures marked REPORTED come from press coverage, not the primary source."
     lines = "\n".join(f"• {n['value']}: {n['label']} ({short_title(t)})" for t, n in picked)
     cap = caption(
         f"The week in AI, in {k} numbers 📊",
         lines,
-        "Which one surprised you most?",
-        "Get the full story behind each in AI Frontier Quest. Link in bio.",
+        "Sources: " + "; ".join(dict.fromkeys(t["sources"][0]["publisher"] for t in num_topics)) + ".",
         hashtags(cfg, [t for t, _ in picked]),
     )
     rep = any(not n.get("verified", True) for _, n in picked)
     th = threads_post(cfg, [], fit_lines(f"The week in AI, in {k} numbers 📊", [f"• {n['value']}: {n['label']}" for _, n in picked],
-                                         "Which one surprised you most?"),
-                      [f"The story behind each number, with sources: {cfg['app_url']}"
+                                         "Sources linked below."),
+                      [link_reply(num_topics)
                        + ("\n\nFigures tagged REPORTED come from press coverage." if rep else "")])
     return slides, cap, th
 
@@ -340,23 +389,22 @@ def terms(topics: list[dict], cfg: dict) -> tuple[list, str] | None:
         return None
     k = len(picked)
     slides = [{"kind": "cover", "kicker": "Glossary", "title": f"{k} AI terms you'll hear this week",
-               "sub": "Plain-English definitions. Save this for your next meeting.", "pills": [{"text": "Swipe to learn"}]}]
+               "sub": "Plain-English definitions, one per slide.", "pills": [{"text": "Swipe to learn"}]}]
     for t, c in picked:
         slides.append({"kind": "term", "category": t["category"], "classic": t.get("classic", False),
                        "term": c["term"], "definition": c["def"], "from": short_title(t)})
-    slides.append({"kind": "cta", "heading": "Make them stick", "bullets": [
-        "Spaced-repetition Review deck", "Timed term match", "New terms every week"]})
+    term_topics = list({id(t): t for t, _ in picked}.values())
+    slides.append({"kind": "cta", "kicker": "Sources", "heading": "Where these terms come up",
+                   "bullets": source_lines(term_topics, label=True)})
     lines = "\n".join(f"• {c['term']}: {c['def']}" for _, c in picked)
     cap = caption(
         f"{k} AI terms you'll hear this week, in plain English 📚",
         lines,
-        "📌 Save this so it's there when you need it.",
-        "Drill them with spaced repetition in AI Frontier Quest. Link in bio.",
         hashtags(cfg, [t for t, _ in picked]),
     )
     th = threads_post(cfg, [], fit_lines(f"{k} AI terms you'll hear this week, in plain English 📚",
-                                         [f"• {c['term']}: {c['def']}" for _, c in picked], "Save this for your next meeting."),
-                      [f"Drill them with spaced repetition: {cfg['app_url']}"])
+                                         [f"• {c['term']}: {c['def']}" for _, c in picked], "One definition per slide."),
+                      [])
     return slides, cap, th
 
 
@@ -368,7 +416,7 @@ def weekly_post(days: list[dict], cfg: dict, wk: str, monday: dt.date, tz, asset
     Instagram: a 10-slide digest (the API caps carousels at 10): opener, each deep dive's
     cover + In practice slide, the top numbers, one quiz question, call to action.
     Threads: Monday's brief on top, then each later day as a comment (its own carousel
-    + text), in day order, then a final comment with the app link.
+    + text), in day order, then a final comment with the primary-source links.
     """
     by_fmt = {}
     for d in days:
@@ -402,15 +450,14 @@ def weekly_post(days: list[dict], cfg: dict, wk: str, monday: dt.date, tz, asset
     quiz_a = next((x for x in (qz["_slides"] if qz else []) if x["kind"] == "quiz_a"), None)
     if quiz_q and len(slides) < 9:
         slides.append({**quiz_q, "kicker": "Quick quiz · answer in the caption"})
-    slides.append({"kind": "cta", "heading": "Go deeper in 5 minutes a topic", "bullets": [
-        "Every lesson sourced from lab blogs and papers", "Quizzes, recall cards and a weekly Boss Battle",
-        "New topics every week"]})
-    slides = slides[:10]
+    slides = slides[:9]
+    slides.append({"kind": "cta", "kicker": "Sources", "heading": "Read the originals",
+                   "bullets": source_lines([d["_topic"] for d in dives], label=True)})
     pid = f"{wk}-weekly"
     out_dir = assets / wk / pid
     if out_dir.exists():
         shutil.rmtree(out_dir)
-    files = renderer.render(slides, out_dir, cfg["handle"], cfg["app_name"]) if renderer else []
+    files = renderer.render(slides, out_dir, "", "") if renderer else []
     urls = [f"{cfg['assets_base_url']}{wk}/{pid}/{f}" for f in files]
 
     # --- Instagram caption ---
@@ -419,7 +466,7 @@ def weekly_post(days: list[dict], cfg: dict, wk: str, monday: dt.date, tz, asset
     num_lines = "\n".join(f"• {it['value']}: {it['label']}" for s_ in slides if s_["kind"] == "numbers" for it in s_["items"])
     quiz_line = ""
     if quiz_q and quiz_a and any(x is not None and x.get("kind") == "quiz_q" for x in slides):
-        quiz_line = (f"🧠 Quiz: {quiz_q['question']}\nComment your answer before you peek.\n\n"
+        quiz_line = (f"🧠 Quiz: {quiz_q['question']}\nPick an answer, then check it below.\n\n"
                      f"Answer: {'ABCD'[quiz_a['answer']]}. {quiz_a['options'][quiz_a['answer']]}")
     tags = hashtags(cfg, [d["_topic"] for d in dives])
     cap = caption(
@@ -429,7 +476,7 @@ def weekly_post(days: list[dict], cfg: dict, wk: str, monday: dt.date, tz, asset
          + ("\nFigures tagged REPORTED come from press coverage." if any(not it.get("verified", True) for s_ in slides if s_["kind"] == "numbers" for it in s_["items"]) else ""))
         if num_lines else "",
         quiz_line,
-        "📌 Save this for later.\n🎮 Learn each topic in 5 minutes with quizzes in AI Frontier Quest. Link in bio.",
+        ("Sources: " + "; ".join(dict.fromkeys(d["_topic"]["sources"][0]["publisher"] for d in dives)) + ".") if dives else "",
         tags,
     )
 
@@ -448,7 +495,8 @@ def weekly_post(days: list[dict], cfg: dict, wk: str, monday: dt.date, tz, asset
 
     th = {"text": top["threads"]["text"], "topic": top["threads"].get("topic"), "urls": top["urls"],
           "replies": [{"text": reply_text(d), "urls": d["urls"], "day": d["id"].rsplit("-", 1)[-1]} for d in rest]}
-    th["replies"].append(fit(f"Learn every topic from this week in 5 minutes each, with quizzes and a Boss Battle: {cfg['app_url']}"))
+    if dives:
+        th["replies"].append(link_reply([d["_topic"] for d in dives], "Primary sources for this week's deep dives:"))
 
     w = cfg.get("weekly", {"day": "wed", "time": "12:10"})
     hh, mm = map(int, w["time"].split(":"))
@@ -457,7 +505,7 @@ def weekly_post(days: list[dict], cfg: dict, wk: str, monday: dt.date, tz, asset
     return {"id": pid, "week": wk, "format": "weekly", "topics": [t["id"] for t in picks],
             "scheduled_at": when.astimezone(dt.timezone.utc).isoformat(),
             "scheduled_local": when.strftime("%a %b %d, %I:%M %p %Z"),
-            "caption": cap, "threads": th, "files": files, "urls": urls}
+            "caption": cap, "threads": th, "files": files, "urls": urls, "_slides": slides}
 
 
 # ---------- Friday funny post ----------
@@ -472,26 +520,23 @@ def funny_post(f: dict, cfg: dict, wk: str, monday: dt.date, tz, assets: Path, r
         {"kind": "text", "kicker": "What actually happened", "text": st["summary"]},
         {"kind": "text", "kicker": f"The latest twist · {short(st['recentDate'])}", "tone": "amber", "text": st["recentContext"]},
         {"kind": "punch", "kicker": "Our take", "text": jk["punchline"]},
-        {"kind": "cta", "kicker": "Laugh, then learn", "heading": "Serious AI, five minutes a week",
-         "bullets": ["Short lessons from lab blogs and papers", "Quizzes, recall cards and a weekly Boss Battle"],
-         "sources": srcs},
+        {"kind": "cta", "kicker": "Sources", "heading": "The real story", "bullets": srcs},
     ]
     pid = f"{wk}-funny"
     out_dir = assets / wk / pid
     if out_dir.exists():
         shutil.rmtree(out_dir)
-    files = renderer.render(slides, out_dir, cfg["handle"], cfg["app_name"]) if renderer else []
+    files = renderer.render(slides, out_dir, "", "") if renderer else []
     urls = [f"{cfg['assets_base_url']}{wk}/{pid}/{x}" for x in files]
     pubs = ", ".join(dict.fromkeys(x["publisher"] for x in st["sources"]))
-    tags = " ".join((jk.get("hashtags") or ["#TechHumor", "#AI"])[:4] + [cfg["brand_hashtag"]])
-    cap = caption(jk["caption"], f"Sources: {pubs}.", "🎮 Serious AI, five minutes a week: AI Frontier Quest. Link in bio.", tags)
+    tags = " ".join((jk.get("hashtags") or ["#TechHumor", "#AI"])[:5])
+    cap = caption(jk["caption"], f"Sources: {pubs}.", tags)
     src_lines = "\n".join(f"• {x['publisher']}: {x['url']}" for x in st["sources"][:3])
     credit = f"\n\nVia {pubs} (links below 👇)"
     if len((jk["threads"] + credit).encode("utf-8")) > 495:
         credit = f"\n\nVia {st['sources'][0]['publisher']} (links below 👇)"
     th = {"text": fit(jk["threads"] + credit), "topic": cfg.get("funny_topic", "Tech"), "urls": urls,
-          "replies": [fit(f"The real story, with sources:\n{src_lines}"),
-                      fit(f"Want the serious version? Five-minute AI lessons with quizzes: {cfg['app_url']}")]}
+          "replies": [fit(f"The real story, with sources:\n{src_lines}")]}
     w = cfg.get("funny", {"day": "fri", "time": "14:40"})
     hh, mm = map(int, w["time"].split(":"))
     when = dt.datetime.combine(monday + dt.timedelta(days=DAYS.index(w["day"])), dt.time(hh, mm), tz)
@@ -499,7 +544,7 @@ def funny_post(f: dict, cfg: dict, wk: str, monday: dt.date, tz, assets: Path, r
     return {"id": pid, "week": wk, "format": "funny", "topics": [],
             "scheduled_at": when.astimezone(dt.timezone.utc).isoformat(),
             "scheduled_local": when.strftime("%a %b %d, %I:%M %p %Z"),
-            "caption": cap, "threads": th, "files": files, "urls": urls}
+            "caption": cap, "threads": th, "files": files, "urls": urls, "_slides": slides}
 
 
 # ---------- preview page ----------
@@ -619,7 +664,7 @@ def main() -> int:
                 shutil.rmtree(out_dir)
             files = []
             if renderer:
-                files = renderer.render(slides, out_dir, cfg["handle"], cfg["app_name"])
+                files = renderer.render(slides, out_dir, "", "")
             posts.append({
                 "id": pid, "week": wk, "format": fmt, "topics": topic_ids,
                 "scheduled_at": when.astimezone(dt.timezone.utc).isoformat(),
@@ -640,6 +685,13 @@ def main() -> int:
     finally:
         if renderer:
             renderer.__exit__(None, None, None)
+    problems = [x for p_ in posts for x in policy_problems(p_)]
+    if problems:
+        print("FAIL: posts must carry no branding and no engagement bait (Meta Content Monetization Policies):")
+        for x in problems:
+            print(" -", x)
+        gh_out(False)
+        return 1
     for p_ in posts:
         p_.pop("_slides", None); p_.pop("_topic", None)
 
