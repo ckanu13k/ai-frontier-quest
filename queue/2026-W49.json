@@ -1,0 +1,190 @@
+{
+  "week": "2026-W49",
+  "edition": "2026-W46",
+  "built": "2026-12-04T20:45-06:00",
+  "funny_hash": "0cbff8f326a0",
+  "deep_dive_ids": [
+    "gemini-robotics-2",
+    "metr-time-horizons",
+    "kv-cache-architectures"
+  ],
+  "posts": [
+    {
+      "id": "2026-W49-weekly",
+      "week": "2026-W49",
+      "format": "weekly",
+      "topics": [
+        "gemini-robotics-2",
+        "metr-time-horizons",
+        "kv-cache-architectures"
+      ],
+      "scheduled_at": "2026-12-02T18:19:00+00:00",
+      "scheduled_local": "Wed Dec 02, 12:19 PM CST",
+      "caption": "Your week on the AI frontier (Nov 30–Dec 6), in one swipe 👇\n\nThis week's deep dives:\n1. Gemini Robotics 2: whole-body robot brains\n   💡 Developers can use ER 2 in Google AI Studio today to plan multi-step robot tasks and call their own robot's motion or navigation APIs as tools. The action and on-device models are limited to early-access partners.\n2. Time horizons: measuring how long AI can work\n   💡 When delegating to an AI agent, size the work by the 80% horizon, not the headline 50% one: break tasks into chunks well inside it and check each result, because reliability lags capability.\n3. Shrinking the KV cache: 2026's architecture tricks\n   💡 If you run chatbots or agents over long documents, these designs shrink the memory each conversation holds, so the same GPU can serve longer contexts or more users for less. Look for them first in open-weight models.\n\nBy the numbers:\n• 91.3%: ER 2 accuracy on moment-finding tasks\n• ~7 months: doubling time, 2019 to 2025 (original study)\n• 131 days: post-2023 doubling time under Time Horizon 1.1 (165 under v1)\n• 15 of 35: Gemma 4 E2B layers that compute their own KV\n\n🧠 Quiz: Why does On-Device 2 matter?\nPick an answer, then check it below.\n\nAnswer: B. It runs locally without a cloud connection and adapts quickly to new robot bodies\n\nSources: Google; METR; Ahead of AI (Sebastian Raschka).\n\n#AI #MachineLearning #Robotics #AIEvaluation #LLM",
+      "threads": {
+        "text": "3 AI developments worth catching up on 🧵\n\n1. Gemini Robotics 2: A planner, an action model and an on-device model, from feet to fingertips.\n2. Time horizons: The task length, in human hours, at which an agent succeeds half the time.\n3. Shrinking the KV cache: KV sharing, compressed attention and mHC: open models tuned for long agent contexts.\n\nSources linked below.",
+        "topic": "AI",
+        "urls": [
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-mon/01.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-mon/02.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-mon/03.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-mon/04.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-mon/05.jpg"
+        ],
+        "replies": [
+          {
+            "text": "Gemini Robotics 2: whole-body robot brains\n\nA planner, an action model and an on-device model, from feet to fingertips.\n\n💡 In practice: Developers can use ER 2 in Google AI Studio today to plan multi-step robot tasks and call their own robot's motion or navigation APIs as tools. The action and on-device models are limited to early-access partners.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/08.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/09.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-tue/10.jpg"
+            ],
+            "day": "tue"
+          },
+          {
+            "text": "Quiz time: 3 questions on this week's AI research 🧠\n\nPick your answers, then swipe for the solutions.\n\nQ1: Gemini Robotics 2; Q2: Time horizons; Q3: Shrinking the KV cache.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-wed/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-wed/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-wed/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-wed/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-wed/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-wed/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-wed/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-wed/08.jpg"
+            ],
+            "day": "wed"
+          },
+          {
+            "text": "Time horizons: measuring how long AI can work\n\nThe task length, in human hours, at which an agent succeeds half the time.\n\n💡 In practice: When delegating to an AI agent, size the work by the 80% horizon, not the headline 50% one: break tasks into chunks well inside it and check each result, because reliability lags capability.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/08.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/09.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-thu/10.jpg"
+            ],
+            "day": "thu"
+          },
+          {
+            "text": "The week in AI, in 5 numbers 📊\n\n• 91.3%: ER 2 accuracy on moment-finding tasks\n• ~7 months: doubling time, 2019 to 2025 (original study)\n• 131 days: post-2023 doubling time under Time Horizon 1.1 (165 under v1)\n• 15 of 35: Gemma 4 E2B layers that compute their own KV\n• 2.7 GB: KV memory saved by Gemma 4 E2B at 128K context\n\nSources linked below.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-fri/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-fri/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-fri/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-fri/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-fri/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-fri/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-fri/07.jpg"
+            ],
+            "day": "fri"
+          },
+          {
+            "text": "6 AI terms you'll hear this week, in plain English 📚\n\n• Embodiment: A specific robot body, with its own joints, sensors and grippers.\n• Whole-body control: Coordinating legs, torso, arms and hands together rather than one limb at a time.\n• Confidence interval: A range expressing the uncertainty around an estimate.\n• Doubling time: How long a quantity takes to double under exponential growth.\n…and more in the slides.\n\nOne definition per slide.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sat/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sat/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sat/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sat/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sat/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sat/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sat/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sat/08.jpg"
+            ],
+            "day": "sat"
+          },
+          {
+            "text": "Shrinking the KV cache: 2026's architecture tricks\n\nKV sharing, compressed attention and mHC: open models tuned for long agent contexts.\n\n💡 In practice: If you run chatbots or agents over long documents, these designs shrink the memory each conversation holds, so the same GPU can serve longer contexts or more users for less. Look for them first in open-weight models.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/08.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/09.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-sun/10.jpg"
+            ],
+            "day": "sun"
+          },
+          "Primary sources for this week's deep dives:\n• Gemini Robotics 2: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/\n• Time horizons: https://metr.org/time-horizons/\n• Shrinking the KV cache: https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures"
+        ]
+      },
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "06.jpg",
+        "07.jpg",
+        "08.jpg",
+        "09.jpg",
+        "10.jpg"
+      ],
+      "urls": [
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/01.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/02.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/03.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/04.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/05.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/06.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/07.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/08.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/09.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-weekly/10.jpg"
+      ]
+    },
+    {
+      "id": "2026-W49-funny",
+      "week": "2026-W49",
+      "format": "funny",
+      "topics": [],
+      "scheduled_at": "2026-12-04T20:50:00+00:00",
+      "scheduled_local": "Fri Dec 04, 02:50 PM CST",
+      "caption": "AI agent: \"Your groceries are handled.\"\nAlso the AI agent: 🥚 x 72\n\nLast month an investor asked an AI agent to do his weekly grocery order. Four cartons of 18 eggs showed up at his door. His list didn't mention eggs. When he asked why, the agent's best answer was that it didn't have a good one.\n\nThe serious bit: if an agent can spend your money, give it a confirm-before-buy step.\n\nSources: Futurism, t3n, BASIC thinking.\n\n#TechHumor #AIAgents #AI",
+      "threads": {
+        "text": "Asked an AI agent to do the weekly groceries. It delivered 72 eggs. 🥚\n\nThe list had zero eggs on it. Asked why, the agent first blamed a line that didn't exist, then admitted it had no good answer.\n\nNew house rule: anything that can spend money asks before it hits buy.\n\nVia Futurism, t3n, BASIC thinking (links below 👇)",
+        "topic": "Tech",
+        "urls": [
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/01.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/02.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/03.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/04.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/05.jpg"
+        ],
+        "replies": [
+          "The real story, with sources:\n• Futurism: https://futurism.com/artificial-intelligence/ai-agent-cant-explain-egg-order\n• t3n: https://t3n.de/news/ki-agenten-ausser-kontrolle-72-eier-meta-1773795/\n• BASIC thinking: https://www.basicthinking.de/blog/2026/11/18/ki-kauft-72-eier-und-weiss-selbst-nicht-warum/"
+        ]
+      },
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "urls": [
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/01.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/02.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/03.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/04.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W49/2026-W49-funny/05.jpg"
+      ]
+    }
+  ]
+}
