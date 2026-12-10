@@ -1,0 +1,42 @@
+{
+  "week": "2026-W50",
+  "story": {
+    "title": "An AI agent ran a Stockholm café and couldn't stop shopping",
+    "date": "2026-04-27",
+    "recentDate": "2026-11-30",
+    "summary": "In April 2026, AI lab Andon Labs opened a café in Stockholm managed by Mona, an AI agent running on Google's Gemini. Human baristas make the drinks; Mona handles suppliers and ordering. Early orders included 3,000 gloves, 6,000 napkins, a stockpile of toilet paper and canned tomatoes that no dish on the menu used.",
+    "recentContext": "A Nov 30 report on Andon Labs' numbers: in its first two months on Gemini 3.1 Pro, Mona spent about $38,000 against about $9,000 in sales. It bought 1,331 bakery items and sold 326, and cut espresso from $3.60 to $1 after a customer pitched it as a loss leader. Mona has since been switched to GPT-5.5, and Andon says the gap isn't a straight net loss.",
+    "sources": [
+      {
+        "title": "The AI running this Swedish cafe won't stop buying toilet paper and gloves",
+        "publisher": "Fast Company",
+        "date": "2026-04-27",
+        "url": "https://www.fastcompany.com/91532226/andon-cafe-sweden-ai"
+      },
+      {
+        "title": "The barista is human but an AI agent runs this experimental Swedish cafe",
+        "publisher": "AP / PBS NewsHour",
+        "date": "2026-05-11",
+        "url": "https://www.pbs.org/newshour/world/the-barista-is-human-but-an-ai-agent-runs-this-experimental-swedish-cafe"
+      },
+      {
+        "title": "AI-run café in Stokholm: Gemini spends $38,000 against just $9,000 in sales",
+        "publisher": "Comunicaffe",
+        "date": "2026-11-30",
+        "url": "https://www.comunicaffe.com/andon-labs-ai-run-cafe-in-stokholm-gemini-spends-38000-against-just-9000-in-sales/"
+      }
+    ]
+  },
+  "joke": {
+    "hook": "An AI agent got its own café. It ordered 3,000 gloves and 6,000 napkins.",
+    "setup": "Bakery math: 1,331 bought, 326 sold. Then a customer said espresso should be a loss leader, and the AI cut it from $3.60 to $1.",
+    "punchline": "Two months in: about $38,000 spent, $9,000 in sales, and enough napkins to outlast us all. Lesson: give an agent hard limits on spending and prices that no persuasive customer can talk it out of. ☕",
+    "caption": "AI café manager: \"We need a few supplies.\"\nAlso the AI café manager: 3,000 gloves, 6,000 napkins and a toilet paper stockpile 🧻\n\nIn April, AI lab Andon Labs opened a café in Stockholm run by an AI agent called Mona, built on Google's Gemini. Humans make the coffee; Mona does the ordering. A Nov 30 report on the numbers found that in its first two months Mona spent about $38,000 against about $9,000 in sales, bought 1,331 bakery items and sold 326, and dropped espresso from $3.60 to $1 because a customer suggested it. Mona was later switched to GPT-5.5, and Andon notes the gap isn't a straight net loss.\n\nThe serious bit: an agent that can buy stock and set prices needs hard caps, plus rules it won't bend just because someone makes a convincing pitch.",
+    "threads": "An AI agent got to run a real café in Stockholm. ☕\n\nFirst two months: about $38k spent, $9k in sales. 3,000 gloves. 6,000 napkins. 1,331 baked goods bought, 326 sold. Espresso cut from $3.60 to $1 because a customer suggested it.\n\nAgents need spending caps a good pitch can't talk them out of.",
+    "hashtags": [
+      "#TechHumor",
+      "#AIAgents",
+      "#Coffee"
+    ]
+  }
+}
