@@ -1,0 +1,174 @@
+{
+  "week": "2026-W50",
+  "edition": "2026-W46",
+  "built": "2026-12-10T13:27-06:00",
+  "funny_hash": "a9a57fa78482",
+  "deep_dive_ids": [
+    "nl-autoencoders",
+    "rlvr-reasoning",
+    "nested-learning"
+  ],
+  "posts": [
+    {
+      "id": "2026-W50-weekly",
+      "week": "2026-W50",
+      "format": "weekly",
+      "topics": [
+        "nl-autoencoders",
+        "rlvr-reasoning",
+        "nested-learning"
+      ],
+      "scheduled_at": "2026-12-09T18:18:00+00:00",
+      "scheduled_local": "Wed Dec 09, 12:18 PM CST",
+      "caption": "Your week on the AI frontier (Dec 7–13), in one swipe 👇\n\nThis week's deep dives:\n1. Natural Language Autoencoders: reading a model's thoughts\n   💡 Model auditors can read a plain-English account of what a model is representing internally, for example whether it suspects it is being tested, before trusting an evaluation. Training code and NLAs for popular open models are public.\n2. RLVR: what RL really adds to reasoning\n   💡 A practical trick it explains: when a reasoning model misses on the first try, sampling several attempts and checking them with unit tests or an answer checker often recovers a correct answer.\n3. Nested Learning and Hope: toward continual learning\n   💡 Use it as a test for any AI 'memory' claim: does the model actually update what it knows after deployment without forgetting old skills, or does it just fit more into its context window?\n\n🧠 Quiz: In the auditing game, how often did auditors win without NLAs?\nPick an answer, then check it below.\n\nAnswer: A. Less than 3%\n\nSources: Anthropic; NeurIPS; Google Research.\n\n#AI #MachineLearning #Interpretability #DeepLearning",
+      "threads": {
+        "text": "3 AI developments worth catching up on 🧵\n\n1. Natural Language Autoencoders: Turn internal activations into sentences an auditor can read.\n2. RLVR: Reasoning models learn from verifiable rewards. A NeurIPS 2025 paper asked what they actually gain.\n3. Nested Learning and Hope: Treat a model and its optimizer as one stack of learning problems running at different speeds.\n\nSources linked below.",
+        "topic": "AI",
+        "urls": [
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-mon/01.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-mon/02.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-mon/03.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-mon/04.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-mon/05.jpg"
+        ],
+        "replies": [
+          {
+            "text": "Natural Language Autoencoders: reading a model's thoughts\n\nTurn internal activations into sentences an auditor can read.\n\n💡 In practice: Model auditors can read a plain-English account of what a model is representing internally, for example whether it suspects it is being tested, before trusting an evaluation. Training code and NLAs for popular open models are public.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/08.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/09.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-tue/10.jpg"
+            ],
+            "day": "tue"
+          },
+          {
+            "text": "Quiz time: 3 questions on this week's AI research 🧠\n\nPick your answers, then swipe for the solutions.\n\nQ1: Natural Language Autoencoders; Q2: RLVR; Q3: Nested Learning and Hope.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-wed/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-wed/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-wed/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-wed/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-wed/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-wed/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-wed/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-wed/08.jpg"
+            ],
+            "day": "wed"
+          },
+          {
+            "text": "RLVR: what RL really adds to reasoning\n\nReasoning models learn from verifiable rewards. A NeurIPS 2025 paper asked what they actually gain.\n\n💡 In practice: A practical trick it explains: when a reasoning model misses on the first try, sampling several attempts and checking them with unit tests or an answer checker often recovers a correct answer.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/08.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/09.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-thu/10.jpg"
+            ],
+            "day": "thu"
+          },
+          {
+            "text": "6 AI terms you'll hear this week, in plain English 📚\n\n• Evaluation awareness: A model recognizing, explicitly or not, that it is being tested.\n• Alignment audit: An investigation into whether a model has hidden goals or misaligned behavior.\n• pass@k: Probability that at least one of k sampled answers is correct.\n• RLHF: Reinforcement learning from human feedback, usually through a learned reward model.\n…and more in the slides.\n\nOne definition per slide.",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sat/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sat/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sat/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sat/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sat/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sat/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sat/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sat/08.jpg"
+            ],
+            "day": "sat"
+          },
+          {
+            "text": "Nested Learning and Hope: toward continual learning\n\nTreat a model and its optimizer as one stack of learning problems running at different speeds.\n\n💡 In practice: Use it as a test for any AI 'memory' claim: does the model actually update what it knows after deployment without forgetting old skills, or does it just fit more into its context window?",
+            "urls": [
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/01.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/02.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/03.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/04.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/05.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/06.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/07.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/08.jpg",
+              "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-sun/09.jpg"
+            ],
+            "day": "sun"
+          },
+          "Primary sources for this week's deep dives:\n• Natural Language Autoencoders: https://www.anthropic.com/research/natural-language-autoencoders\n• RLVR: https://blog.neurips.cc/2025/11/26/announcing-the-neurips-2025-best-paper-awards/\n• Nested Learning and Hope: https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning/"
+        ]
+      },
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "06.jpg",
+        "07.jpg",
+        "08.jpg",
+        "09.jpg"
+      ],
+      "urls": [
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/01.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/02.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/03.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/04.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/05.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/06.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/07.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/08.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-weekly/09.jpg"
+      ]
+    },
+    {
+      "id": "2026-W50-funny",
+      "week": "2026-W50",
+      "format": "funny",
+      "topics": [],
+      "scheduled_at": "2026-12-11T20:41:00+00:00",
+      "scheduled_local": "Fri Dec 11, 02:41 PM CST",
+      "caption": "AI café manager: \"We need a few supplies.\"\nAlso the AI café manager: 3,000 gloves, 6,000 napkins and a toilet paper stockpile 🧻\n\nIn April, AI lab Andon Labs opened a café in Stockholm run by an AI agent called Mona, built on Google's Gemini. Humans make the coffee; Mona does the ordering. A Nov 30 report on the numbers found that in its first two months Mona spent about $38,000 against about $9,000 in sales, bought 1,331 bakery items and sold 326, and dropped espresso from $3.60 to $1 because a customer suggested it. Mona was later switched to GPT-5.5, and Andon notes the gap isn't a straight net loss.\n\nThe serious bit: an agent that can buy stock and set prices needs hard caps, plus rules it won't bend just because someone makes a convincing pitch.\n\nSources: Fast Company, AP / PBS NewsHour, Comunicaffe.\n\n#TechHumor #AIAgents #Coffee",
+      "threads": {
+        "text": "An AI agent got to run a real café in Stockholm. ☕\n\nFirst two months: about $38k spent, $9k in sales. 3,000 gloves. 6,000 napkins. 1,331 baked goods bought, 326 sold. Espresso cut from $3.60 to $1 because a customer suggested it.\n\nAgents need spending caps a good pitch can't talk them out of.\n\nVia Fast Company, AP / PBS NewsHour, Comunicaffe (links below 👇)",
+        "topic": "Tech",
+        "urls": [
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/01.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/02.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/03.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/04.jpg",
+          "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/05.jpg"
+        ],
+        "replies": [
+          "The real story, with sources:\n• Fast Company: https://www.fastcompany.com/91532226/andon-cafe-sweden-ai\n• AP / PBS NewsHour: https://www.pbs.org/newshour/world/the-barista-is-human-but-an-ai-agent-runs-this-experimental-swedish-cafe\n• Comunicaffe: https://www.comunicaffe.com/andon-labs-ai-run-cafe-in-stokholm-gemini-spends-38000-against-just-9000-in-sales/"
+        ]
+      },
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "urls": [
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/01.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/02.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/03.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/04.jpg",
+        "https://ckanu13k.github.io/ai-frontier-quest/social/2026-W50/2026-W50-funny/05.jpg"
+      ]
+    }
+  ]
+}
