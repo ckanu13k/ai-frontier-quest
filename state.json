@@ -1,0 +1,60 @@
+{
+  "posted": {
+    "2026-W52-weekly": {
+      "media_id": "17967046050263871",
+      "permalink": "https://www.instagram.com/p/DhTRysDjofC/",
+      "at": "2026-12-23T18:30+00:00"
+    },
+    "2026-W52-funny": {
+      "media_id": "18105728804425242",
+      "permalink": "https://www.instagram.com/p/DhYtrsEmy43/",
+      "at": "2026-12-25T21:11+00:00"
+    }
+  },
+  "missed": {},
+  "featured": {
+    "alphagenome-2": {
+      "week": "2026-W52",
+      "version": 1
+    },
+    "alphaproof-code": {
+      "week": "2026-W52",
+      "version": 1
+    },
+    "genie-4": {
+      "week": "2026-W52",
+      "version": 1
+    }
+  },
+  "connected": {
+    "instagram": "2026-12-19T02:34+00:00",
+    "threads": "2026-12-19T02:34+00:00"
+  },
+  "threads_posted": {
+    "2026-W52-weekly": {
+      "media_id": "17919893766594521",
+      "permalink": "https://www.threads.com/@aifrontierquest/post/DhTR3CmGvsp",
+      "at": "2026-12-23T18:30+00:00",
+      "replies": [
+        "18120515093035718",
+        "18114674897340079",
+        "18114033005349154",
+        "17921416179490370",
+        "18044917322912689",
+        "18080295968784094",
+        "18253477990310828"
+      ],
+      "replies_expected": 7
+    },
+    "2026-W52-funny": {
+      "media_id": "18177633472476405",
+      "permalink": "https://www.threads.com/@aifrontierquest/post/DhYtvQ3lp--",
+      "at": "2026-12-25T21:11+00:00",
+      "replies": [
+        "18105415223408020"
+      ],
+      "replies_expected": 1
+    }
+  },
+  "threads_missed": {}
+}
